@@ -1,9 +1,9 @@
-FROM debian:9.11
+FROM ubuntu:22.04
 
-MAINTAINER Ai Okada <aokada@ncc.go.jp>
+MAINTAINER kchiba <kechiba@ncc.go.jp>
 
 RUN apt-get -y update && \
-    apt-get install -y wget gcc g++ make patch tar unzip bzip2 zlib1g-dev libbz2-dev liblzma-dev python-pip
+    apt-get install -y wget gcc g++ make patch tar unzip bzip2 zlib1g-dev libbz2-dev liblzma-dev python3-pip
 
 WORKDIR /tools
 
@@ -18,10 +18,10 @@ RUN wget https://github.com/samtools/samtools/releases/download/1.9/samtools-1.9
 ##########
 ## STAR
 
-RUN wget https://github.com/alexdobin/STAR/archive/2.7.9a.tar.gz && \
-    tar xzvf 2.7.9a.tar.gz && \
-    mv STAR-2.7.9a/bin/Linux_x86_64_static/STAR /usr/local/bin
+RUN wget https://github.com/alexdobin/STAR/archive/2.7.11b.tar.gz && \
+    tar xzvf 2.7.11b.tar.gz && \
+    mv STAR-2.7.11b/bin/Linux_x86_64_static/STAR /usr/local/bin
 
-ENV LD_LIBRARY_PATH /usr/local/lib:$LD_LIBRARY_PATH
+ENV LD_LIBRARY_PATH=/usr/local/lib
 
 CMD ["/bin/bash"]
